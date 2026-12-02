@@ -134,7 +134,7 @@ run "gcp_iam_for_snowflake_service_accounts" {
 run "roles_users_pats" {
   command = plan
   assert {
-    condition     = toset([for r in snowflake_account_role.roles : r.name]) == toset(["PIPELINE_ADMIN", "INGEST", "ANALYST", "SUPPORT", "PII_ADMIN"])
+    condition     = toset([for r in snowflake_account_role.roles : r.name]) == toset(["PIPELINE_ADMIN", "INGEST", "ANALYST", "SUPPORT", "PII_ADMIN", "MARKETING"])
     error_message = "account roles"
   }
   assert {
